@@ -1,3 +1,9 @@
+#+TITLE: First post? Not really, but hello!
+#+DATE: 26/11/2026
+#+READ_TIME: 3 min.
+#+DESCRIPTION: After moving from the old website, I can use some new features 😱
+#+TAGS: meta web
+
 * Hello, world!
 
 This is a re-design of my old blog/website. I liked the org-mode

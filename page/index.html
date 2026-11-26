@@ -1,83 +1,93 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pancake's Website</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/index.css">
-</head>
-<body>
-  <main class="container">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pancake's Website</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="static/index.css">
 
-    <section class="about">
-      <h1>Pancake</h1>
-      <p class="lede">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-      <p class="about-actions">
-        <a class="github-link" href="https://github.com/Pancakey8">GitHub</a>
-        <a class="rss-link" href="#">RSS</a>
-      </p>
-    </section>
+    <script src="https://cdn.jsdelivr.net/npm/twemoji@14.0.2/dist/twemoji.min.js" crossorigin="anonymous" defer></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+          twemoji.parse(document.body, {
+              base: "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/"
+          });
+      });
+    </script>
 
-    <section>
-      <h2>Bulletin</h2>
-      <p class="bulletin-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
-      <figure class="photo">
-        <img src="static/photo-of-the-day.svg" alt="Placeholder illustration of an autumn landscape">
-        <figcaption>Photo of the day</figcaption>
-      </figure>
-    </section>
+  </head>
+  <body>
+    <main class="container">
 
-    <section>
-      <h2>Blog</h2>
-      <ul class="post-list">
-        {% for post in posts %}
-        <li class="post">
-          <div class="post-header">
-            <h3 class="post-title"><a href="#">{{ post.title }}</a></h3>
-            <p class="post-meta"><time datetime="{{ post.datetime }}">{{ post.date }}</time> &middot; {{ post.read_time }} read</p>
-          </div>
-          <p class="post-description">{{ post.description }}</p>
-          <p class="post-tags">
-            {% for tag in post.tags %}
-            <span class="tag"><span>#</span>{{ tag }}</span>
-            {% endfor %}
-          </p>
-        </li>
-        {% endfor %}
-      </ul>
-    </section>
-
-    <section>
-      <h2>Work</h2>
-      <ul class="work-list">
-        <li class="work">
-          <h3 class="work-title">Amet Dolorem Magnam</h3>
-          <p class="work-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      <section class="about">
+        <h1>Pancake</h1>
+        <p class="lede">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        <p class="about-actions">
           <a class="github-link" href="https://github.com/Pancakey8">GitHub</a>
-        </li>
-        <li class="work">
-          <h3 class="work-title">Ipsum Eiusmod Labore</h3>
-          <p class="work-description">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-          <a class="github-link" href="https://github.com/Pancakey8">GitHub</a>
-        </li>
-        <li class="work">
-          <h3 class="work-title">Consectetur Incididunt Dolor</h3>
-          <p class="work-description">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
-          <a class="github-link" href="https://github.com/Pancakey8">GitHub</a>
-        </li>
-      </ul>
-    </section>
+          <a class="rss-link" href="#">RSS</a>
+        </p>
+      </section>
 
-  </main>
+      <section>
+        <h2>Bulletin</h2>
+        <p class="bulletin-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
+        <figure class="photo">
+          <img src="static/photo-of-the-day.svg" alt="Placeholder illustration of an autumn landscape">
+          <figcaption>Photo of the day</figcaption>
+        </figure>
+      </section>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <p>Made with &lt;3</p>
-      <a href="#">Back to top</a>
-    </div>
-  </footer>
-</body>
+      <section>
+        <h2>Blog</h2>
+        <ul class="post-list">
+          {% for post in posts %}
+          <li class="post">
+            <div class="post-header">
+              <h3 class="post-title"><a href="{{ post.url }}">{{ post.title }}</a></h3>
+              <p class="post-meta"><time datetime="{{ post.datetime }}">{{ post.date }}</time> &middot; {{ post.read_time }} read</p>
+            </div>
+            <p class="post-description">{{ post.description }}</p>
+            <p class="post-tags">
+              {% for tag in post.tags %}
+              <span class="tag"><span>#</span>{{ tag }}</span>
+              {% endfor %}
+            </p>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <section>
+        <h2>Work</h2>
+        <ul class="work-list">
+          <li class="work">
+            <h3 class="work-title">Amet Dolorem Magnam</h3>
+            <p class="work-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            <a class="github-link" href="https://github.com/Pancakey8">GitHub</a>
+          </li>
+          <li class="work">
+            <h3 class="work-title">Ipsum Eiusmod Labore</h3>
+            <p class="work-description">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+            <a class="github-link" href="https://github.com/Pancakey8">GitHub</a>
+          </li>
+          <li class="work">
+            <h3 class="work-title">Consectetur Incididunt Dolor</h3>
+            <p class="work-description">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+            <a class="github-link" href="https://github.com/Pancakey8">GitHub</a>
+          </li>
+        </ul>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p>Made with &lt;3</p>
+        <a href="#">Back to top</a>
+      </div>
+    </footer>
+  </body>
 </html>
