@@ -6,6 +6,67 @@
 
 * Hello, world!
 
-This is a re-design of my old blog/website. I liked the org-mode
+This is a re-design of my old blog/website[fn:1]. I liked the org-mode
 basis, but the code was getting unwieldy. This page demonstrates some
 *features* ✨.
+
+* Basic text
+
+Hello, this text contains /extra/ flavor and *sparkles*.
+
+Sometimes a thought +doesn't work out+, and you */go with something else/*.
+
+Subscripts and superscripts as in H_{2}O and U=0.5kx^2.
+
+-----
+
+- List things
+- Out.
+- Of
+  - Order?
+
+1. Or
+2. In
+   1. Order?
+   2. Yes, ordered.
+
+Links to other corners of the web [[https://github.com/Pancakey8][like my Github]]
+
+- Terms have :: Definitions, as here.
+- Many terms :: Listed, one after the other.
+
+* Blocks of text
+
+| Name    | Age | Color  |
+|---------+-----+--------|
+| Mittens |   4 | Orange |
+| Oreo    |   2 | Tuxedo |
+
+#+BEGIN_QUOTE
+To be, or not to be, that is the question.
+---Hamlet
+#+END_QUOTE
+
+* Code
+
+Inline code ~print_line~, ~FooFactory~, ~f <$> x <*> y~
+
+#+BEGIN_SRC c-ts
+  #include <stdio.h>
+
+  int main(void) {
+    puts("Hello, world!");
+  }
+#+END_SRC
+
+#+BEGIN_SRC python :exports both :results value
+  a, b = 0, 1
+  return [(a := (b := a + b) - a) for _ in range(10)]
+#+END_SRC
+
+#+RESULTS:
+| 1 | 1 | 2 | 3 | 5 | 8 | 13 | 21 | 34 | 55 |
+
+* Footnotes
+
+[fn:1] Old version [[https://github.com/Pancakey8/blog][here]] 

@@ -108,7 +108,7 @@ def build_pages():
         if post["file"] is None:
             continue
         post_contents = (build_dir / "stage" / "post" / f"{post['file'].stem}.html").read_text(encoding="utf-8")
-        post_render = post_template.render(title=post["title"], contents=post_contents)
+        post_render = post_template.render(post=post, contents=post_contents)
         log(f"  post/{post['file'].stem}.html")
         (build_dir / "page" / "post" / f"{post['file'].stem}.html").write_text(post_render, encoding="utf-8")
 
