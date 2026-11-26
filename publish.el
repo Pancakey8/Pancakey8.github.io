@@ -1,10 +1,10 @@
 (require 'ox-publish)
 
 (setq org-publish-project-alist
-      '(("posts"
-         :base-directory "./posts/"
+      '(("post"
+         :base-directory "./post/"
          :base-extension "org"
-         :publishing-directory "./build/stage/posts/"
+         :publishing-directory "./build/stage/post/"
          :recursive t
          :publishing-function org-html-publish-to-html
          :body-only t)))
