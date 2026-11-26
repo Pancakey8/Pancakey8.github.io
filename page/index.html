@@ -4,9 +4,102 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pancake's Website</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="static/index.css">
 </head>
 <body>
-  <h1>Hello!</h1>
+  <main class="container">
+
+    <section class="about">
+      <h1>Pancake</h1>
+      <p class="lede">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+      <p class="about-actions">
+        <a class="github-link" href="https://github.com/Pancakey8">GitHub</a>
+        <a class="rss-link" href="#">RSS</a>
+      </p>
+    </section>
+
+    <section>
+      <h2>Bulletin</h2>
+      <p class="bulletin-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
+      <figure class="photo">
+        <img src="static/photo-of-the-day.svg" alt="Placeholder illustration of an autumn landscape">
+        <figcaption>Photo of the day</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>Blog</h2>
+      <ul class="post-list">
+        <li class="post">
+          <div class="post-header">
+            <h3 class="post-title"><a href="#">Lorem Ipsum Dolor Sit Amet</a></h3>
+            <p class="post-meta"><time datetime="1970-01-01">01/01/1970</time> &middot; 99 min read</p>
+          </div>
+          <p class="post-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+          <p class="post-tags">
+            <span class="tag"><span>#</span>loremipsum</span>
+            <span class="tag"><span>#</span>amet</span>
+            <span class="tag"><span>#</span>tempor</span>
+          </p>
+        </li>
+        <li class="post">
+          <div class="post-header">
+            <h3 class="post-title"><a href="#">Consectetur Adipiscing Elit</a></h3>
+            <p class="post-meta"><time datetime="1970-01-01">01/01/1970</time> &middot; 99 min read</p>
+          </div>
+          <p class="post-description">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+          <p class="post-tags">
+            <span class="tag"><span>#</span>consectetur</span>
+            <span class="tag"><span>#</span>adipiscing</span>
+            <span class="tag"><span>#</span>elit</span>
+          </p>
+        </li>
+        <li class="post">
+          <div class="post-header">
+            <h3 class="post-title"><a href="#">Sed Do Eiusmod Tempor</a></h3>
+            <p class="post-meta"><time datetime="1970-01-01">01/01/1970</time> &middot; 99 min read</p>
+          </div>
+          <p class="post-description">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+          <p class="post-tags">
+            <span class="tag"><span>#</span>eiusmod</span>
+            <span class="tag"><span>#</span>tempor</span>
+            <span class="tag"><span>#</span>incididunt</span>
+          </p>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Work</h2>
+      <ul class="work-list">
+        <li class="work">
+          <h3 class="work-title">Amet Dolorem Magnam</h3>
+          <p class="work-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+          <a class="github-link" href="https://github.com/Pancakey8">GitHub</a>
+        </li>
+        <li class="work">
+          <h3 class="work-title">Ipsum Eiusmod Labore</h3>
+          <p class="work-description">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+          <a class="github-link" href="https://github.com/Pancakey8">GitHub</a>
+        </li>
+        <li class="work">
+          <h3 class="work-title">Consectetur Incididunt Dolor</h3>
+          <p class="work-description">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+          <a class="github-link" href="https://github.com/Pancakey8">GitHub</a>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>Made with &lt;3</p>
+      <a href="#">Back to top</a>
+    </div>
+  </footer>
 </body>
 </html>
