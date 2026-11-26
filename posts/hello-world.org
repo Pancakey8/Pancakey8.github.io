@@ -1,0 +1,5 @@
+* Hello, world!
+
+This is a re-design of my old blog/website. I liked the org-mode
+basis, but the code was getting unwieldy. This page demonstrates some
+*features* ✨.
