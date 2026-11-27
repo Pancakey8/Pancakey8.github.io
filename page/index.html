@@ -41,7 +41,9 @@
         <h2>Bulletin</h2>
         <p class="bulletin-text">{{bulletin.text}}</p>
         <figure class="photo">
-          <img src="{{bulletin.photo_low}}" alt="{{bulletin.photo_alt}}">
+          <a class="photo-open" href="{{bulletin.photo_full}}" title="View full photo">
+            <img src="{{bulletin.photo_low}}" alt="{{bulletin.photo_alt}}">
+          </a>
           <figcaption>Photo of the week</figcaption>
         </figure>
       </section>
@@ -87,5 +89,31 @@
         <a href="#">Back to top</a>
       </div>
     </footer>
+
+    <dialog class="photo-popup">
+      <button class="photo-close" type="button">
+        <span class="photo-close-label">Close</span>
+        <span class="photo-close-icon">&times;</span>
+      </button>
+      <img data-src="{{bulletin.photo_full}}" alt="{{bulletin.photo_alt}}" decoding="async">
+    </dialog>
+
+    <script>
+      const opener = document.querySelector(".photo-open");
+      const popup = document.querySelector(".photo-popup");
+      const full = popup && popup.querySelector("img");
+
+      opener.addEventListener("click", (event) => {
+          event.preventDefault();
+          if (!full.src) full.src = full.dataset.src;
+          popup.showModal();
+      });
+
+      popup.addEventListener("click", (event) => {
+          if (event.target === popup) popup.close();
+      });
+
+      popup.querySelector(".photo-close").addEventListener("click", () => popup.close());
+    </script>
   </body>
 </html>
