@@ -52,7 +52,7 @@ To be, or not to be, that is the question.
 
 Inline code ~print_line~, ~FooFactory~, ~f <$> x <*> y~
 
-#+BEGIN_SRC c-ts
+#+BEGIN_SRC c
   #include <stdio.h>
 
   int main(void) {

@@ -25,7 +25,12 @@
 
       <section class="about">
         <h1>Pancake</h1>
-        <p class="lede">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        <p class="lede">
+          I'm Pancake, a computer engineering student who is
+          interested in language design, type theory, and formal
+          verification. I share small thoughts and experiments in my
+          blog.
+        </p>
         <p class="about-actions">
           <a class="github-link" href="https://github.com/Pancakey8">GitHub</a>
           <a class="rss-link" href="#">RSS</a>
@@ -34,10 +39,10 @@
 
       <section>
         <h2>Bulletin</h2>
-        <p class="bulletin-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
+        <p class="bulletin-text">{{bulletin.text}}</p>
         <figure class="photo">
-          <img src="/static/photo-of-the-day.svg" alt="Placeholder illustration of an autumn landscape">
-          <figcaption>Photo of the day</figcaption>
+          <img src="{{bulletin.photo_low}}" alt="{{bulletin.photo_alt}}">
+          <figcaption>Photo of the week</figcaption>
         </figure>
       </section>
 
@@ -64,21 +69,13 @@
       <section>
         <h2>Work</h2>
         <ul class="work-list">
+          {% for work in works %}
           <li class="work">
-            <h3 class="work-title">Amet Dolorem Magnam</h3>
-            <p class="work-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-            <a class="github-link" href="https://github.com/Pancakey8">GitHub</a>
+            <h3 class="work-title">{{work.title}}</h3>
+            <p class="work-description">{{work.description}}</p>
+            <a class="github-link" href="https://github.com/Pancakey8/{{work.repo_name}}">GitHub</a>
           </li>
-          <li class="work">
-            <h3 class="work-title">Ipsum Eiusmod Labore</h3>
-            <p class="work-description">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-            <a class="github-link" href="https://github.com/Pancakey8">GitHub</a>
-          </li>
-          <li class="work">
-            <h3 class="work-title">Consectetur Incididunt Dolor</h3>
-            <p class="work-description">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
-            <a class="github-link" href="https://github.com/Pancakey8">GitHub</a>
-          </li>
+          {% endfor %}
         </ul>
       </section>
 
@@ -86,7 +83,7 @@
 
     <footer class="footer">
       <div class="container footer-inner">
-        <p>Made with &lt;3</p>
+        <p>Made with ❤️</p>
         <a href="#">Back to top</a>
       </div>
     </footer>

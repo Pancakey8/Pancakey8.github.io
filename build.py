@@ -30,10 +30,10 @@ def finalize_build():
         if page.is_file():
             log(f'  {page} --> {release_dir / page.name}')
             shutil.copy2(page, release_dir / page.name)
-    post_dir = Path("build/page/post")
-    log(f'  {post_dir} --> {release_dir / "post"}')
-    shutil.copytree(post_dir, release_dir / "post", dirs_exist_ok=True)
-    log("== Exporting resources ==")
+            post_dir = Path("build/page/post")
+            log(f'  {post_dir} --> {release_dir / "post"}')
+            shutil.copytree(post_dir, release_dir / "post", dirs_exist_ok=True)
+            log("== Exporting resources ==")
     for res in Path("static/").iterdir():
         if res.is_file():
             log(f'  {res} --> {release_dir / "static" / res.name}')
@@ -57,6 +57,38 @@ post_data = [
         "tags": ["test", "programming", "lean4"],
         "url": "#",
         "file": None
+    }
+]
+
+bulletin_data = {
+    "text": """
+    This week, I'm burnt out from working on a Lisp. Turns out,
+    homoiconicity is only the user experience 😓.
+    """,
+    "photo_low": "https://ik.imagekit.io/u58rlfvfm/DSC_0056.JPG?tr=w-1600,q-80",
+    "photo_full": "https://ik.imagekit.io/u58rlfvfm/DSC_0056.JPG",
+    "photo_alt": "Colors of autumn"
+}
+
+work_data = [
+    {
+        "title": "Mold",
+        "description": """
+        Mold is a strongly typed, synchronous dataflow language. Mold
+        describes computation as relations between formulas,
+        evaluating changes across discrete steps called ticks.
+        """,
+        "repo_name": "mold"
+    },
+    {
+        "title": "PBoard",
+        "description": """
+        PBoard is a collaborative whiteboard program.
+        It implements a custom UDP-based peer-to-peer network protocol
+        to reliably replicate whiteboard data to each peer, tested for
+        long periods of disconnectivity and high network jitter.
+        """,
+        "repo_name": "pboard"
     }
 ]
 
@@ -97,7 +129,7 @@ def build_pages():
     (build_dir / "page").mkdir(parents=True, exist_ok=True)
     
     home_template = page_env.get_template("index.html")
-    home_render = home_template.render(posts=post_data)
+    home_render = home_template.render(posts=post_data, works=work_data, bulletin=bulletin_data)
     log("  index.html")
     (build_dir / "page" / "index.html").write_text(home_render, encoding="utf-8")
 
