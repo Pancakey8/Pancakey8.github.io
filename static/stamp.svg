@@ -1,0 +1,39 @@
+<svg viewBox="0 0 200 200" width="200" height="200" xmlns="http://www.w3.org/2000/svg" aria-label="Vintage postmark stamp seal">
+    <defs>
+        <!-- Organic distressed ink texture & dry-spot mask -->
+        <filter id="vintage-stamp-wear" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+            <!-- 1. Roughen the vector edges slightly -->
+            <feTurbulence type="fractalNoise" baseFrequency="0.18" numOctaves="3" seed="14" result="edgeNoise" />
+            <feDisplacementMap in="SourceGraphic" in2="edgeNoise" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="roughened" />
+
+            <!-- 2. Create high-contrast ink speckles/missing dry spots -->
+            <feTurbulence type="fractalNoise" baseFrequency="0.32" numOctaves="4" seed="42" result="grungeNoise" />
+            <feColorMatrix type="matrix" values="
+                           0 0 0 0 0
+                           0 0 0 0 0
+                           0 0 0 0 0
+                           3.2 0 0 0 -0.75" in="grungeNoise" result="inkMask" />
+
+            <!-- 3. Punch the dry spots out of the roughened stamp -->
+            <feComposite in="roughened" in2="inkMask" operator="in" />
+        </filter>
+    </defs>
+
+    <!-- Stamp Group (uses currentColor so you can style it easily via CSS) -->
+    <g filter="url(#vintage-stamp-wear)" fill="none" stroke="currentColor">
+        <!-- Outer thick border -->
+        <circle cx="100" cy="100" r="88" stroke-width="3.6" />
+
+        <!-- Fine secondary outer hairline -->
+        <circle cx="100" cy="100" r="83.5" stroke-width="1.1" />
+
+        <!-- Finely hatched / knurled middle ring -->
+        <circle cx="100" cy="100" r="78.5" stroke-width="5" stroke-dasharray="1.35 2.1" />
+
+        <!-- Inner solid ring -->
+        <circle cx="100" cy="100" r="72.5" stroke-width="2" />
+    </g>
+
+    <line x1="34" y1="86" x2="166" y2="86" stroke="currentColor" stroke-width="1.4" opacity="0.85" />
+    <line x1="34" y1="114" x2="166" y2="114" stroke="currentColor" stroke-width="1.4" opacity="0.85" />
+</svg>

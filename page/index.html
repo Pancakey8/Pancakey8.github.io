@@ -37,15 +37,21 @@
         </p>
       </section>
 
-      <section>
+      <section class="bulletin">
         <h2>Bulletin</h2>
         <p class="bulletin-text">{{bulletin.text}}</p>
-        <figure class="photo">
-          <a class="photo-open" href="{{bulletin.photo_full}}" title="View full photo">
-            <img src="{{bulletin.photo_low}}" alt="{{bulletin.photo_alt}}">
-          </a>
-          <figcaption>Photo of the week</figcaption>
-        </figure>
+        <div class="bulletin-photo">
+          <figure class="photo">
+            <a class="photo-open" href="{{bulletin.photo_full}}" title="View full photo">
+              <img src="{{bulletin.photo_low}}" alt="{{bulletin.photo_alt}}">
+            </a>
+            <figcaption>Photo of the week</figcaption>
+          </figure>
+          <div class="stamp">
+            <span class="stamp-mark" aria-hidden="true"></span>
+            <span class="stamp-date">{{bulletin.date}}</span>
+          </div>
+        </div>
       </section>
 
       <section>

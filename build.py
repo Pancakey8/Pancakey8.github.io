@@ -39,35 +39,17 @@ def finalize_build():
             log(f'  {res} --> {release_dir / "static" / res.name}')
             shutil.copy2(res, release_dir / "static" / res.name)
 
-post_data = [
-    {
-        "title": "Dummy post stuff",
-        "date": "26/11/2026",
-        "read_time": "3 min.",
-        "description": "We discuss really important matters about the really important topic of discussion.",
-        "tags": ["dummy", "test", "hello"],
-        "url": "#",
-        "file": None
-    },
-    {
-        "title": "Less dummy post",
-        "date": "24/11/2026",
-        "read_time": "8 min.",
-        "description": "We discuss really important matters about the really important topic of discussion.",
-        "tags": ["test", "programming", "lean4"],
-        "url": "#",
-        "file": None
-    }
-]
+post_data = []
 
 bulletin_data = {
+    "date": "DEC 04 2026",
     "text": """
-    This week, I'm burnt out from working on a Lisp. Turns out,
-    homoiconicity is only the user experience 😓.
+    Working on a railway simulation this week. Some basics are done, but
+    the list of features I want keep on growing.
     """,
-    "photo_low": "https://ik.imagekit.io/u58rlfvfm/DSC_0056.JPG?tr=w-1600,q-80",
-    "photo_full": "https://ik.imagekit.io/u58rlfvfm/DSC_0056.JPG",
-    "photo_alt": "Colors of autumn"
+    "photo_low": "https://ik.imagekit.io/u58rlfvfm/DSC_0100.JPG?tr=w-1600,q-80",
+    "photo_full": "https://ik.imagekit.io/u58rlfvfm/DSC_0100.JPG",
+    "photo_alt": "A joyful day"
 }
 
 work_data = [
