@@ -71,10 +71,11 @@
     font-family: var(--font-sans);
     font-size: 0.9rem;
     line-height: 1.5;
+    padding-top: 0;
 }
 
 #table-of-contents h2 {
-    margin-bottom: 0.75rem;
+    margin: 0.75rem 0;
     font-family: var(--font-sans);
     font-size: 0.78rem;
     font-weight: 600;

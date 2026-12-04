@@ -33,7 +33,7 @@ def finalize_build():
             post_dir = Path("build/page/post")
             log(f'  {post_dir} --> {release_dir / "post"}')
             shutil.copytree(post_dir, release_dir / "post", dirs_exist_ok=True)
-            log("== Exporting resources ==")
+    log("== Exporting resources ==")
     for res in Path("static/").iterdir():
         if res.is_file():
             log(f'  {res} --> {release_dir / "static" / res.name}')
